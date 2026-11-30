@@ -180,11 +180,11 @@ body:has(#members:not([hidden])) footer,body:has(#members:not([hidden])) .status
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const db=createClient('https://rmcxwohdavmxwlgfmopy.supabase.co','sb_publishable_guh28en0UYS0aEg0Y52MTw_5f4_msCQ');
 const colors=['#0060FF','#00DFFF','#ADFF00','#A43CFF','#FF7800','#FF1738'];
-const layouts={home:[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0]],events:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],rankings:[[0,2],[1,2],[2,2],[1,1],[2,1],[2,0]],store:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],profile:[[0,0],[1,0],[2,0],[2,1],[1,1],[0,1]],contact:[[0,0],[1,0],[2,0],[0,1],[1,2],[2,1]],admin:[[1,0],[0,1],[1,1],[2,1],[0,2],[2,2]],login:[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]]};
+const layouts={home:[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0]],events:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],rankings:[[0,2],[1,2],[2,2],[1,1],[2,1],[2,0]],store:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],profile:[[0,0],[1,0],[2,0],[2,1],[1,1],[0,1]],contact:[[0,0],[1,0],[2,0],[0,1],[1,2],[2,1]],account:[[0,0],[1,0],[2,0],[2,1],[1,1],[0,1]],admin:[[1,0],[0,1],[1,1],[2,1],[0,2],[2,2]],login:[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]]};
 function createLogo(host,initial='home'){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 140');svg.setAttribute('aria-hidden','true');svg.classList.add('ss-mark');
  const squares=colors.map(color=>{const r=document.createElementNS(svg.namespaceURI,'rect');r.setAttribute('width','32');r.setAttribute('height','32');r.setAttribute('fill','none');r.setAttribute('stroke',color);r.setAttribute('stroke-width','2');svg.append(r);return r});
- host.replaceChildren(svg);function setLayout(name){const p=layouts[name];if(!p)throw new Error('Unknown logo layout: '+name);const w=Math.max(...p.map(v=>v[0]))*39+32,h=Math.max(...p.map(v=>v[1]))*39+32;squares.forEach((r,i)=>{r.style.transform=`translate(${(300-w)/2+p[i][0]*39}px,${(140-h)/2+p[i][1]*39}px)`})}setLayout(initial);return {setLayout,destroy:()=>svg.remove()};}
+ host.replaceChildren(svg);function setLayout(name){const p=layouts[name]||layouts.home;const w=Math.max(...p.map(v=>v[0]))*39+32,h=Math.max(...p.map(v=>v[1]))*39+32;squares.forEach((r,i)=>{r.style.transform=`translate(${(300-w)/2+p[i][0]*39}px,${(140-h)/2+p[i][1]*39}px)`})}setLayout(initial);return {setLayout,destroy:()=>svg.remove()};}
 
 const brandLogo=createLogo(document.getElementById('brandMark'),'login');
 const loginFormations=['home','events','rankings','store','profile','contact'];
