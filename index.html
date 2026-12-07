@@ -387,8 +387,8 @@ function renderStationMotion(tab){
  const idx={home:0,events:1,rank:2,clothing:3,bullet:4,contact:5,account:6,profile:6}[tab];
  if(idx===undefined)return;
  const colors=['#4165ff','#00d8f0','#adff00','#a66aff','#ff853d','#ff284e'];
- const names=['THE ANOMALY','THE DEPARTURE','THE ASCENT','THE ASSEMBLY','THE REACTOR','THE CONNECTION','THE IDENTITY'];
- const labels=['SIX COLOURS / ONE IDENTITY','VELOCITY / DIRECTION / ARRIVAL','POSITION / SCORE / ASCENSION','DESIGN / STRUCTURE / PRECISION','FREQUENCY / SIGNAL / ANALYSIS','TRANSMIT / RECEIVE / CONNECT','ATHLETE / PROFILE / PERFORMANCE'];
+ const names=['THE ANOMALY','THE DEPARTURE','THE ASCENT','THE ASSEMBLY','HUMAN PERFORMANCE SYSTEMS','THE CONNECTION','THE IDENTITY'];
+ const labels=['SIX COLOURS / ONE IDENTITY','VELOCITY / DIRECTION / ARRIVAL','POSITION / SCORE / ASCENSION','DESIGN / STRUCTURE / PRECISION','OBSERVE / MEASURE / OPTIMISE','TRANSMIT / RECEIVE / CONNECT','ATHLETE / PROFILE / PERFORMANCE'];
  const host=document.createElement('div');host.id='stationMotion';host.style.setProperty('--motion-color',idx?colors[idx-1]:'#eee');
  host.innerHTML='<div class="motion-meta">0'+idx+' / '+names[idx]+'</div><canvas width="1200" height="410" role="img" aria-label="'+names[idx]+' animated decorative graphic"></canvas><div class="motion-foot"><span>'+labels[idx]+'</span><button type="button" aria-pressed="false">PAUSE MOTION</button></div>';
  $('panel').before(host);
@@ -403,8 +403,8 @@ function renderStationMotion(tab){
  function outline(x,y,w,h,c,a=1){g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=1;g.strokeRect(x,y,w,h)}
  function draw(){
  g.globalAlpha=1;g.fillStyle='#101010';g.fillRect(0,0,1200,410);
- if(active!==4)for(let x=0;x<1200;x+=60)line(x,0,x,410,c,.025);
- if(active!==4)for(let y=0;y<410;y+=41)line(0,y,1200,y,c,.035);
+ for(let x=0;x<1200;x+=60)line(x,0,x,410,c,.025);
+ for(let y=0;y<410;y+=41)line(0,y,1200,y,c,.035);
  if(active===0){
  const burst=Math.pow((Math.sin(t*.85)+1)/2,7);
  for(let j=0;j<34;j++){let y=70+j*8;g.save();g.beginPath();g.rect(0,y,1200,8);g.clip();let shift=Math.sin(j*4.1+t*5)*burst*120;title('SIX STATIONS',600+shift,205,j%5===0?colors[j%6]:'#eee',1,135);g.restore()}
@@ -424,15 +424,26 @@ function renderStationMotion(tab){
  title('STORE',600,205,'#eee',.96,132);label('ASSEMBLY_PROCESS // '+Math.round((1-p)*100)+'%',40,382,c,13,.7);
  }
  if(active===4){
- const cx=600,cy=205;
- for(let i=0;i<6;i++){
- const r=87+i*19,ink=colors[i],angle=i*Math.PI/3+t*Math.PI*2/(5.5+i*1.6)*(i%2?-1:1);
- g.globalAlpha=.16;g.strokeStyle=ink;g.lineWidth=.8;g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.stroke();
- [0,.95,2.2,3.7,5.1].forEach((offset,j)=>{g.globalAlpha=j===0?1:.55;g.lineWidth=j===0?3:1;g.beginPath();g.arc(cx,cy,r,angle+offset,angle+offset+[.65,.22,.4,.15,.3][j]);g.stroke()});
- for(let j=0;j<48;j++){const a=angle+j*Math.PI/24;line(cx+(r+4)*Math.cos(a),cy+(r+4)*Math.sin(a),cx+(r+(j%4===0?8:6))*Math.cos(a),cy+(r+(j%4===0?8:6))*Math.sin(a),ink,j%4===0?.65:.16,.8)}
- g.globalAlpha=.95;g.fillStyle=ink;g.fillRect(cx+r*Math.cos(angle)-2,cy+r*Math.sin(angle)-2,4,4);
+ const p=c;
+ function dot(x,y,r,ink,a){g.globalAlpha=a;g.fillStyle=ink;g.fillRect(x-r/2,y-r/2,r,r)}
+ label('SS / BIOMECHANICS DIVISION',25,26,p,12,.85);
+ label('SIMULATED ANALYSIS',981,26,p,12,.85);
+ for(let i=0;i<45;i++){
+ let y=45+i*6.5,a=i*.28+t*1.6,x1=175+Math.sin(a)*52,x2=175-Math.sin(a)*52;
+ line(x1,y,x2,y,p,.3);
+ if(i<44){line(x1,y,175+Math.sin(a+.28)*52,y+6.5,p,.8,1.5);line(x2,y,175-Math.sin(a+.28)*52,y+6.5,p,.6,1.2)}
+ dot(x1,y,4,colors[i%6],.75);dot(x2,y,3,p,.8);
  }
- title('THE LAB',cx,cy,'#eee',1,120);
+ label('DNA / SEQUENCE 06',90,357,p,12,.65);
+ const points=[[600,65],[580,89],[620,89],[600,109],[553,132],[647,132],[530,196],[670,196],[519,258],[681,258],[575,223],[625,223],[569,292],[631,292],[562,366],[638,366],[600,169],[600,224]].map(([x,y],i)=>[x+Math.sin(t*1.5+i*.35)*(i>3?3:1),y+Math.sin(t*1.5)*2]);
+ const edges=[[0,1],[0,2],[1,2],[1,3],[2,3],[3,4],[3,5],[4,5],[4,6],[5,7],[6,8],[7,9],[4,10],[5,11],[10,11],[10,12],[11,13],[12,14],[13,15],[3,16],[16,17],[17,10],[17,11],[4,16],[5,16],[10,16],[11,16]];
+ edges.forEach(([a,b],i)=>{let A=points[a],B=points[b],v=.25+.6*Math.pow((Math.sin(t*2-i*.6)+1)/2,3);line(...A,...B,p,v,1.4);for(let k=1;k<7;k++){let q=k/7;dot(A[0]+(B[0]-A[0])*q,A[1]+(B[1]-A[1])*q,2,p,v)}});
+ points.forEach(([x,y],i)=>{dot(x,y,7,colors[i%6],.85);outline(x-7,y-7,14,14,p,.4)});
+ for(let i=0;i<7;i++){let y=110+i*36;line(460,y,740,y,p,.15);label(String(100+i*20),750,y,p,10,.5)}
+ let scan=45+(t*105)%330;g.globalAlpha=.08;g.fillStyle=p;g.fillRect(450,scan-22,300,22);line(450,scan,750,scan,p,.95,1.5);
+ for(let i=0;i<6;i++){let x=912,y=68+i*51,v=.55+.35*Math.sin(t*.9+i);label(['POWER','OXYGEN','FORCE','ENDURANCE','MOBILITY','RECOVERY'][i],x,y,p,12,.9);g.globalAlpha=.12;g.fillStyle=p;g.fillRect(x,y+12,245,3);g.globalAlpha=.9;g.fillRect(x,y+12,245*v,3);for(let j=0;j<12;j++){let h=3+8*(1+Math.sin(t*2+j*.85+i));line(x+j*8,y+32,x+j*8,y+32-h,p,.5,3)}label('S0'+(i+1),1120,y+30,'#aaa',10,.8)}
+ for(let i=0;i<14;i++){let x=290+i*48;label(['ATG','CGA','TTC','GAT','ACC','GGC'][i%6],x,392,colors[i%6],10,.2+.5*Math.pow((Math.sin(t*2-i*.35)+1)/2,4))}
+ g.globalAlpha=1;g.fillStyle='#101010';g.fillRect(278,153,644,104);title('THE LAB',600,205,'#eee',1,120);
  }
  if(active===5){
  const nodes=Array.from({length:32},(_,i)=>({x:40+rnd(i)*1120,y:30+rnd(i+71)*350}));
